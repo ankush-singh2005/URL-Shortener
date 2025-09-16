@@ -28,8 +28,15 @@ async function handleUserLogin(req,res){
 
 
     const token = setUser(user);
-    res.cookie("uid",token);
-    return res.redirect("/");
+
+    //using jwt tokens here
+    // res.cookie("uid",token,{
+    //     domain:"localhost",
+    // });
+    // return res.redirect("/");
+
+    //using authorization header for authentication
+    return res.json({token})
 }
 
 module.exports = {
