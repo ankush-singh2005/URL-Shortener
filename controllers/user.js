@@ -20,9 +20,15 @@ async function handleUserLogin(req,res){
         error:"Invalid username or password"
     })
     
-    const sessionId=uuidv4(); //making a unique id when the user is logged in successfully
-    setUser(sessionId, user);
-    res.cookie("uid",sessionId)
+
+    // here we are using sessions and cookies for authentication but since it has aan extensive memory load on the server we are using jwt
+    // const sessionId=uuidv4(); //making a unique id when the user is logged in successfully
+    // setUser(sessionId, user);
+    // res.cookie("uid",sessionId)
+
+
+    const token = setUser(user);
+    res.cookie("uid",token);
     return res.redirect("/");
 }
 
